@@ -1,0 +1,39 @@
+<div class="container">
+  <div class="card">
+    <h1>Detector de ADN Mutante</h1>
+    <p class="subtitle">
+      Ingresa una secuencia de ADN NxN, una fila por línea. Solo se permiten letras A, T, C y G.
+    </p>
+
+    <textarea
+      [(ngModel)]="dnaInput"
+      rows="10"
+      placeholder="Ejemplo:
+  ATGCGA
+  CAGTGC
+  TTATGT
+  AGAAGG
+  CCCCTA
+  TCACTG
+      "
+    ></textarea>
+
+    <div class="actions">
+      <button (click)="validateDna()">Validar ADN</button>
+      <button class="secondary" (click)="loadExample()">Cargar ejemplo</button>
+      <button class="ghost" (click)="clear()">Limpiar</button>
+    </div>
+
+    <div *ngIf="errorMessage" class="message error">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="result === true" class="message success">
+      Resultado: Es mutante 🧬
+    </div>
+
+    <div *ngIf="result === false" class="message normal">
+      Resultado: No es mutante
+    </div>
+  </div>
+</div>
